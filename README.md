@@ -123,6 +123,15 @@ The distance-three negative concerns subspaces of one fixed evaluation space.
 Arbitrary full-gate lifts of the shadow involution, exact Clifford-aware
 synthesis costs and unrestricted adaptive preparation remain open.
 
+## AI assistance
+
+This project was developed with extensive assistance from OpenAI Codex and
+Anthropic Claude. Under the author's direction, the systems assisted with proof
+exploration, literature research, exact computation, verification, and
+manuscript drafting and revision. The author checked the resulting arguments,
+computations, code, and cited sources, reviewed and edited all AI-assisted
+material, and assumes responsibility for all content.
+
 ## Citation
 
 The concept DOI for all versions is
