@@ -136,8 +136,6 @@ material, and assumes responsibility for all content.
 
 The concept DOI for all versions is
 [10.5281/zenodo.22666172](https://doi.org/10.5281/zenodo.22666172).
-The archived first draft, version `0.1.0`, has version DOI
-[10.5281/zenodo.22666173](https://doi.org/10.5281/zenodo.22666173).
 Citation metadata is provided in [`CITATION.cff`](CITATION.cff).
 The repository is `tavisrudd/clebsch-cubic-phase` on GitHub.
 
