@@ -189,7 +189,7 @@
         "requirement": "Trace-cubic finite-field mutually unbiased basis construction."
       }
     ],
-    "pinpoint": "Entire v1 preprint, sections 1\u20135 and references; load-bearing Theorem 1 and proof",
+    "pinpoint": "Entire v1 preprint, sections 1\u20135 and references; Theorem 1 and its proof are the parts used",
     "read_depth": "full text",
     "used": "Trace-cubic finite-field mutually unbiased basis construction.",
     "version": "recorded in source audit"
