@@ -4,7 +4,7 @@
 
 ## Read the paper
 
-[**Open the paper (PDF) →**](clebsch-cubic-phase.pdf)
+[**Open the paper (PDF) →**](https://tavisrudd.github.io/clebsch-cubic-phase/clebsch-cubic-phase.pdf)
 
 **Title:** *Strength-Two Trades and Transversal Cubic Gates: The Clebsch
 Cubic-Phase Codes and Their Magic*
