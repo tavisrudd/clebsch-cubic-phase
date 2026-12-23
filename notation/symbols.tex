@@ -1,0 +1,1382 @@
+% Scoped symbol definitions for "Strength-Two Trades and Transversal Cubic Gates".
+
+% --- Abstract ---
+\ReaderSymbol{paper-start}{p}
+  {Qudit prime}{Prime}
+  {The prime dimension of each qudit. The translation family exists at every prime $p\geq5$.}
+  {}
+  {paper-start}
+\ReaderAlias{paper-start}{p}{2p}
+
+% --- Signed trades ---
+\ReaderSymbol{sec:trades}{p}
+  {Qudit prime}{Prime}
+  {A fixed prime $p\geq5$, the dimension of each qudit.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{\Fp}
+  {Prime field}{Field}
+  {The field with $p$ elements. The moment equations hold in it.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{\omega}
+  {Root of unity}{Complex number}
+  {$\omega=\exp(2\pi i/p)$, a primitive $p$th root of unity.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{2\pi i}
+  {Full turn times the imaginary unit}{Constant}
+  {Here $i$ is the imaginary unit, not an index.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{x}
+  {Qudit basis label}{Element of $\Fp$}
+  {Labels the basis state $|x\rangle$ of one qudit.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{a}
+  {Field scalar}{Element of $\Fp$}
+  {The shift in $X(a)$, or the multiple of $\one$ added to form a vector of $L$.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{b}
+  {Phase index}{Element of $\Fp$}
+  {The frequency of the phase operator $Z(b)$.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{X}
+  {Shift operator}{Pauli operator}
+  {$X(a)|x\rangle=|x+a\rangle$.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{Z}
+  {Phase operator}{Pauli operator}
+  {$Z(b)|x\rangle=\omega^{bx}|x\rangle$.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{i}
+  {Point index}{Index}
+  {Runs over the points of the trade, one for each physical qudit.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{x_i}
+  {Trade point}{Vector in $\Fp^k$}
+  {The $i$th of the distinct points of the trade.}
+  {}
+  {eq:moments}
+\ReaderSymbol{sec:trades}{\epsilon_i}
+  {Sign of a point}{Sign}
+  {$1$ or $-1$, the sheet of the point $x_i$.}
+  {}
+  {eq:moments}
+\ReaderSymbol{sec:trades}{T}
+  {Transpose}{Operation}
+  {Transpose of a vector or matrix.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{k}
+  {Point dimension}{Integer}
+  {The points lie in $\Fp^k$; it is the number of logical qudits in the codes here.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{n}
+  {Number of physical qudits}{Integer}
+  {The number of points, which is the length of the code.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{E}
+  {Point matrix}{Matrix}
+  {The matrix whose rows are the transposed points $x_i^T$.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{L}
+  {Affine evaluation space}{Subspace of $\Fp^n$}
+  {The vectors $a\one+Eu$: values of affine functions on the points.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{\one}
+  {All-ones vector}{Vector}
+  {The vector with every coordinate equal to one.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{u}
+  {Logical label}{Vector in $\Fp^k$}
+  {The coefficient vector in $a\one+Eu$; it labels the logical basis.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{L^{\circ2}}
+  {Product span}{Subspace}
+  {The span of the coordinatewise products of pairs of vectors in $L$.}
+  {}
+  {sec:trades}
+\ReaderAlias{sec:trades}{L^{\circ2}}{L^{\circ 2}}
+\ReaderSymbol{sec:trades}{\circ}
+  {Coordinatewise product}{Operation}
+  {The product of vectors taken coordinate by coordinate.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:trades}{d}
+  {Code distance}{Integer}
+  {The last entry of the code parameters $[[n,k,d]]_p$.}
+  {}
+  {sec:trades}
+
+% --- Theorem 1.1 ---
+\ReaderUse{thm:trade-code}{sec:trades}{p}
+\ReaderUse{thm:trade-code}{sec:trades}{\omega}
+\ReaderUse{thm:trade-code}{sec:trades}{i}
+\ReaderAlias{thm:trade-code}{i}{\bigotimes_i}
+\ReaderUse{thm:trade-code}{sec:trades}{x_i}
+\ReaderUse{thm:trade-code}{sec:trades}{\epsilon_i}
+\ReaderUse{thm:trade-code}{sec:trades}{T}
+\ReaderUse{thm:trade-code}{sec:trades}{k}
+\ReaderUse{thm:trade-code}{sec:trades}{n}
+\ReaderUse{thm:trade-code}{sec:trades}{L}
+\ReaderUse{thm:trade-code}{sec:trades}{\one}
+\ReaderUse{thm:trade-code}{sec:trades}{L^{\circ2}}
+\ReaderSymbol{thm:trade-code}{S}
+  {Stabilizer space}{Subspace of $L$}
+  {The X-stabilizer space; in the theorem it is $\langle\one\rangle$.}
+  {}
+  {thm:trade-code}
+\ReaderSymbol{thm:trade-code}{M_c}
+  {Single-site cubic gate}{Diagonal gate}
+  {$M_c|z\rangle=\omega^{cz^3}|z\rangle$.}
+  {}
+  {thm:trade-code}
+\ReaderAlias{thm:trade-code}{M_c}{M_{\epsilon_i}}
+\ReaderSymbol{thm:trade-code}{c}
+  {Gate coefficient or third vector}{Element of $\Fp$ or vector of $L$}
+  {The coefficient of the gate $M_c$; in the general criterion, a vector of $L$.}
+  {}
+  {thm:trade-code}
+\ReaderSymbol{thm:trade-code}{z}
+  {Basis label}{Basis label}
+  {The basis label on which a gate or a physical cubic is evaluated.}
+  {}
+  {thm:trade-code}
+\ReaderSymbol{thm:trade-code}{U_F}
+  {Logical diagonal gate}{Logical gate}
+  {$U_F|u\rangle=\omega^{F(u)}|u\rangle$.}
+  {}
+  {eq:logical}
+\ReaderSymbol{thm:trade-code}{F}
+  {Logical cubic}{Cubic polynomial}
+  {$F(u)=\sum_i\epsilon_i(x_i^Tu)^3$.}
+  {}
+  {eq:logical}
+\ReaderSymbol{thm:trade-code}{u}
+  {Logical label}{Vector in $\Fp^k$}
+  {The label of a logical basis state.}
+  {}
+  {eq:logical}
+\ReaderSymbol{thm:trade-code}{w_i}
+  {Physical weights}{Coefficients}
+  {The weights of a physical cubic on the sites, and the vector they form.}
+  {}
+  {thm:trade-code}
+\ReaderAlias{thm:trade-code}{w_i}{w}
+\ReaderSymbol{thm:trade-code}{s}
+  {Stabilizer vector}{Vector of $S$}
+  {A vector of the X-stabilizer space, and its coordinates.}
+  {}
+  {thm:trade-code}
+\ReaderAlias{thm:trade-code}{s}{s_i}
+\ReaderSymbol{thm:trade-code}{b}
+  {Vector of L}{Vector}
+  {An arbitrary vector of $L$ in the general criterion, and its coordinates.}
+  {}
+  {thm:trade-code}
+\ReaderAlias{thm:trade-code}{b}{b_i}
+\ReaderSymbol{thm:trade-code}{c_i}
+  {Coordinates of a vector}{Field elements}
+  {The coordinates of the vector $c\in L$.}
+  {}
+  {thm:trade-code}
+
+% --- Proof of Theorem 1.1 ---
+\ReaderUse{proof-thm:trade-code}{sec:trades}{p}
+\ReaderUse{proof-thm:trade-code}{sec:trades}{\Fp}
+\ReaderUse{proof-thm:trade-code}{sec:trades}{i}
+\ReaderUse{proof-thm:trade-code}{sec:trades}{x_i}
+\ReaderUse{proof-thm:trade-code}{sec:trades}{\epsilon_i}
+\ReaderUse{proof-thm:trade-code}{sec:trades}{T}
+\ReaderUse{proof-thm:trade-code}{sec:trades}{E}
+\ReaderUse{proof-thm:trade-code}{sec:trades}{L}
+\ReaderUse{proof-thm:trade-code}{sec:trades}{\one}
+\ReaderUse{proof-thm:trade-code}{sec:trades}{u}
+\ReaderUse{proof-thm:trade-code}{sec:trades}{a}
+\ReaderUse{proof-thm:trade-code}{thm:trade-code}{S}
+\ReaderUse{proof-thm:trade-code}{thm:trade-code}{s}
+\ReaderUse{proof-thm:trade-code}{thm:trade-code}{b}
+\ReaderUse{proof-thm:trade-code}{thm:trade-code}{c}
+\ReaderUse{proof-thm:trade-code}{thm:trade-code}{z}
+\ReaderSymbol{proof-thm:trade-code}{w_i}
+  {Physical weights}{Coefficients}
+  {The weights of a physical cubic on the sites.}
+  {}
+  {thm:trade-code}
+\ReaderSymbol{proof-thm:trade-code}{D}
+  {Sign matrix}{Diagonal matrix}
+  {$D=\operatorname{diag}(\epsilon_i)$.}
+  {}
+  {proof-thm:trade-code}
+\ReaderSymbol{proof-thm:trade-code}{u_L}
+  {Encoded basis state}{Code state}
+  {The equal superposition of $|a\one+Eu\rangle$ over $a$.}
+  {}
+  {proof-thm:trade-code}
+\ReaderSymbol{proof-thm:trade-code}{e_i}
+  {Standard basis vectors}{Vectors}
+  {The vectors with a one in a single coordinate.}
+  {}
+  {proof-thm:trade-code}
+\ReaderAlias{proof-thm:trade-code}{e_i}{e_j}
+\ReaderSymbol{proof-thm:trade-code}{j}
+  {Second point index}{Index}
+  {A second point index.}
+  {}
+  {proof-thm:trade-code}
+\ReaderSymbol{proof-thm:trade-code}{d_Z}
+  {Z and X distances}{Integers}
+  {The least weights of undetected harmful Z and X errors.}
+  {}
+  {proof-thm:trade-code}
+\ReaderAlias{proof-thm:trade-code}{d_Z}{d_X}
+\ReaderSymbol{proof-thm:trade-code}{T_w}
+  {Weighted trilinear form}{Trilinear form}
+  {$T_w(s,b,c)=\sum_iw_is_ib_ic_i$.}
+  {}
+  {proof-thm:trade-code}
+\ReaderSymbol{proof-thm:trade-code}{v}
+  {Vector of the pairing}{Vector in $\Fp^n$}
+  {A vector in the pairing $v^TDw$.}
+  {}
+  {proof-thm:trade-code}
+\ReaderSymbol{proof-thm:trade-code}{w}
+  {Vector of the pairing}{Vector in $\Fp^n$}
+  {The second argument of the pairing $v^TDw$; the physical weights are written $w_i$.}
+  {}
+  {proof-thm:trade-code}
+
+% --- Remarks after Theorem 1.1 ---
+\ReaderUse{sec:trades}{thm:trade-code}{S}
+\ReaderUse{sec:trades}{thm:trade-code}{F}
+\ReaderSymbol{sec:trades}{T_w}
+  {Weighted trilinear form}{Trilinear form}
+  {The sum $T_w(s,b,c)=\sum_iw_is_ib_ic_i$ of the general criterion.}
+  {}
+  {thm:trade-code}
+
+% --- Translation trade ---
+\ReaderSymbol{subsec-1.1}{V}
+  {Quotient space}{Vector space}
+  {$V=\Fp^p/\langle\one\rangle$.}
+  {}
+  {subsec-1.1}
+\ReaderSymbol{subsec-1.1}{a_i}
+  {Image of a basis vector}{Point of $V$}
+  {The image in $V$ of the $i$th standard basis vector.}
+  {}
+  {subsec-1.1}
+\ReaderAlias{subsec-1.1}{a_i}{a_0}
+\ReaderSymbol{subsec-1.1}{t}
+  {Translation vector}{Point of $V$}
+  {$t=a_0$, the shift between the two sheets.}
+  {}
+  {subsec-1.1}
+\ReaderSymbol{subsec-1.1}{\sigma}
+  {Coordinate sum}{Linear functional}
+  {$\sigma([z])=\sum_iz_i$ on $V$.}
+  {}
+  {subsec-1.1}
+\ReaderSymbol{subsec-1.1}{z}
+  {Representative vector}{Vector}
+  {A vector of $\Fp^p$ representing a class of $V$, and its coordinates.}
+  {}
+  {subsec-1.1}
+\ReaderAlias{subsec-1.1}{z}{z_i}
+\ReaderUse{subsec-1.1}{sec:trades}{p}
+\ReaderUse{subsec-1.1}{sec:trades}{\Fp}
+\ReaderUse{subsec-1.1}{sec:trades}{\one}
+\ReaderSymbol{subsec-1.1}{i}
+  {Coordinate index}{Index}
+  {Runs over the $p$ coordinates of $\Fp^p$, that is, positions within a sheet.}
+  {}
+  {subsec-1.1}
+\ReaderUse{prop:translation}{sec:trades}{p}
+\ReaderUse{prop:translation}{sec:trades}{L}
+\ReaderUse{prop:translation}{sec:trades}{L^{\circ2}}
+\ReaderUse{prop:translation}{subsec-1.1}{V}
+\ReaderUse{prop:translation}{subsec-1.1}{a_i}
+\ReaderSymbol{prop:translation}{i}
+  {Index within a sheet}{Index}
+  {Indexes the $p$ points within a sheet.}
+  {}
+  {subsec-1.1}
+\ReaderSymbol{prop:translation}{t}
+  {Translation vector}{Point of $V$}
+  {$t=a_0$; $u(t)$ is the value of $u$ on it.}
+  {}
+  {subsec-1.1}
+\ReaderSymbol{prop:translation}{F}
+  {Logical cubic}{Cubic polynomial}
+  {$F(u)=-3u(t)q(u)$.}
+  {}
+  {eq:translation-phase}
+\ReaderSymbol{prop:translation}{u}
+  {Linear functional}{Element of $V^*$}
+  {A linear functional on $V$, labelling a logical basis state.}
+  {}
+  {prop:translation}
+\ReaderSymbol{prop:translation}{q}
+  {Quadratic form}{Quadratic form}
+  {$q(u)=\sum_iu(a_i)^2$.}
+  {}
+  {eq:translation-phase}
+\ReaderUse{proof-prop:translation}{subsec-1.1}{V}
+\ReaderUse{proof-prop:translation}{subsec-1.1}{a_i}
+\ReaderUse{proof-prop:translation}{subsec-1.1}{t}
+\ReaderUse{proof-prop:translation}{subsec-1.1}{\sigma}
+\ReaderUse{proof-prop:translation}{sec:trades}{p}
+\ReaderUse{proof-prop:translation}{sec:trades}{\Fp}
+\ReaderUse{proof-prop:translation}{sec:trades}{\one}
+\ReaderUse{proof-prop:translation}{sec:trades}{L^{\circ2}}
+\ReaderUse{proof-prop:translation}{prop:translation}{q}
+\ReaderUse{proof-prop:translation}{prop:translation}{u}
+\ReaderSymbol{proof-prop:translation}{K}
+  {Sum-zero vectors}{Subspace of $\Fp^p$}
+  {$K=\{u\in\Fp^p:\sum_iu_i=0\}$, identified with $V^*$.}
+  {}
+  {proof-prop:translation}
+\ReaderSymbol{proof-prop:translation}{i}
+  {Sheet index}{Index}
+  {Indices of the points within a sheet.}
+  {}
+  {proof-prop:translation}
+\ReaderAlias{proof-prop:translation}{i}{j}
+\ReaderSymbol{proof-prop:translation}{u_i}
+  {Coordinates of u}{Field elements}
+  {The coordinates of $u$ viewed in $K$.}
+  {}
+  {proof-prop:translation}
+\ReaderSymbol{proof-prop:translation}{\alpha}
+  {Weights on the positive sheet}{Field elements}
+  {Unknown cubic weights on the positive sheet that annihilate every affine quadratic.}
+  {}
+  {proof-prop:translation}
+\ReaderAlias{proof-prop:translation}{\alpha}{\alpha_i}
+\ReaderSymbol{proof-prop:translation}{\beta}
+  {Weights on the negative sheet}{Field elements}
+  {Unknown cubic weights on the negative sheet.}
+  {}
+  {proof-prop:translation}
+\ReaderAlias{proof-prop:translation}{\beta}{\beta_i}
+\ReaderAlias{proof-prop:translation}{\beta}{\beta_0}
+\ReaderSymbol{proof-prop:translation}{\gamma}
+  {Summed weights}{Vector}
+  {$\gamma=\alpha+\beta$.}
+  {}
+  {proof-prop:translation}
+\ReaderAlias{proof-prop:translation}{\gamma}{\gamma_i}
+\ReaderAlias{proof-prop:translation}{\gamma}{\gamma_0}
+\ReaderSymbol{proof-prop:translation}{B}
+  {Total negative weight}{Element of $\Fp$}
+  {$B=\sum_i\beta_i$.}
+  {}
+  {proof-prop:translation}
+\ReaderSymbol{proof-prop:translation}{A}
+  {Matrix of the quadratic moment}{Symmetric matrix}
+  {The matrix of the quadratic moment of the weights on $K$.}
+  {}
+  {proof-prop:translation}
+\ReaderSymbol{proof-prop:translation}{e_0}
+  {First basis vector}{Vector}
+  {The standard basis vector of index zero.}
+  {}
+  {proof-prop:translation}
+\ReaderSymbol{proof-prop:translation}{r}
+  {Comparison vector}{Vector in $\Fp^p$}
+  {A form vanishing on $K\times K$ is $\one r^T+r\one^T$.}
+  {}
+  {proof-prop:translation}
+\ReaderAlias{proof-prop:translation}{r}{r_i}
+\ReaderAlias{proof-prop:translation}{r}{r_0}
+\ReaderAlias{proof-prop:translation}{r}{r_j}
+\ReaderSymbol{proof-prop:translation}{T}
+  {Transpose}{Operation}
+  {Transpose of a vector.}
+  {}
+  {proof-prop:translation}
+
+% --- Conic configurations ---
+\ReaderUse{subsec-1.2}{sec:trades}{p}
+\ReaderUse{subsec-1.2}{sec:trades}{\Fp}
+\ReaderSymbol{subsec-1.2}{Q}
+  {Conic}{Quadratic form}
+  {$Q=XZ-Y^2$.}
+  {}
+  {subsec-1.2}
+\ReaderSymbol{subsec-1.2}{X}
+  {Plane coordinates}{Homogeneous coordinates}
+  {Coordinates of the projective plane containing the conic; not the Pauli operators.}
+  {}
+  {subsec-1.2}
+\ReaderAlias{subsec-1.2}{X}{Y}
+\ReaderAlias{subsec-1.2}{X}{Z}
+\ReaderSymbol{subsec-1.2}{a}
+  {Point parameters}{Points of the projective line}
+  {Parameters labelling points $(1:a:a^2)$ of the conic.}
+  {}
+  {subsec-1.2}
+\ReaderAlias{subsec-1.2}{a}{b}
+\ReaderSymbol{subsec-1.2}{M}
+  {Perfect matching}{Matching}
+  {A perfect matching of the projective line over $\Fp$.}
+  {}
+  {subsec-1.2}
+\ReaderSymbol{subsec-1.2}{P_M}
+  {Product of secants}{Polynomial}
+  {$P_M$ is the product of the secant equations $L_{ab}$ over the pairs of $M$.}
+  {}
+  {subsec-1.2}
+\ReaderAlias{subsec-1.2}{P_M}{P_{M_p}}
+\ReaderSymbol{subsec-1.2}{L_{ab}}
+  {Secant equation}{Linear form}
+  {The line of the conic joining the points with parameters $a$ and $b$, or $a$ and $\infty$.}
+  {}
+  {subsec-1.2}
+\ReaderAlias{subsec-1.2}{L_{ab}}{L_{a\infty}}
+\ReaderSymbol{subsec-1.2}{x_M}
+  {Point of a matching}{Vector}
+  {The coefficient vector of $(P_M-P_{M_p})/Q$.}
+  {}
+  {subsec-1.2}
+\ReaderSymbol{subsec-1.2}{M_7}
+  {Base matchings}{Matchings}
+  {The two stated base matchings.}
+  {}
+  {subsec-1.2}
+\ReaderAlias{subsec-1.2}{M_7}{M_{11}}
+\ReaderSymbol{subsec-1.2}{\PGL_2}
+  {Projective linear group}{Group}
+  {The group $\PGL_2(p)$ acting on the projective line.}
+  {}
+  {subsec-1.2}
+\ReaderAlias{subsec-1.2}{\PGL_2}{\PGL}
+\ReaderUse{prop:conic-input}{sec:trades}{p}
+\ReaderUse{prop:conic-input}{sec:trades}{L}
+\ReaderUse{prop:conic-input}{sec:trades}{L^{\circ2}}
+\ReaderSymbol{prop:conic-input}{s}
+  {Scalar logical coordinate}{Coordinate}
+  {The one logical coordinate outside the binary form.}
+  {}
+  {prop:conic-input}
+\ReaderSymbol{prop:conic-input}{F_7}
+  {Conic logical cubics}{Cubic polynomials}
+  {The logical phases of the two conic codes in the normal-form coordinates.}
+  {}
+  {eq:normal-forms}
+\ReaderAlias{prop:conic-input}{F_7}{F_{11}}
+\ReaderSymbol{prop:conic-input}{I}
+  {Binary-quartic invariants}{Invariants}
+  {$I=ae-4bd+3c^2$ and $J$ is the $3\times3$ Hankel determinant of the quartic.}
+  {}
+  {prop:conic-input}
+\ReaderAlias{prop:conic-input}{I}{J}
+\ReaderSymbol{prop:conic-input}{a}
+  {Quartic coordinates}{Coordinates}
+  {Coordinates of the quartic $aS^4+4bS^3T+6cS^2T^2+4dST^3+eT^4$.}
+  {}
+  {prop:conic-input}
+\ReaderAlias{prop:conic-input}{a}{b}
+\ReaderAlias{prop:conic-input}{a}{c}
+\ReaderAlias{prop:conic-input}{a}{d}
+\ReaderAlias{prop:conic-input}{a}{e}
+\ReaderSymbol{prop:conic-input}{f}
+  {Binary octavic}{Binary form}
+  {$f(S,T)=\sum_i\binom8iz_iS^{8-i}T^i$.}
+  {}
+  {prop:conic-input}
+\ReaderSymbol{prop:conic-input}{S}
+  {Binary variables}{Variables}
+  {The two variables of the binary octavic.}
+  {}
+  {prop:conic-input}
+\ReaderAlias{prop:conic-input}{S}{T}
+\ReaderSymbol{prop:conic-input}{z_i}
+  {Octavic coordinates}{Coordinates}
+  {Binomially normalized coefficients: the coefficient of $S^{8-i}T^i$ is $\binom8iz_i$.}
+  {}
+  {prop:conic-input}
+\ReaderSymbol{prop:conic-input}{i}
+  {Coefficient index}{Index}
+  {Runs from $0$ to $8$.}
+  {}
+  {prop:conic-input}
+\ReaderSymbol{prop:conic-input}{I_2}
+  {Octavic invariants}{Invariants}
+  {$I_2=(f,f)_8$ and $I_3=((f,f)_4,f)_8$, built with normalized transvectants.}
+  {}
+  {prop:conic-input}
+\ReaderAlias{prop:conic-input}{I_2}{I_3}
+
+% --- Hessian spectrum ---
+\ReaderSymbol{sec:spectrum}{p}
+  {Qudit prime}{Prime}
+  {The prime dimension of each qudit, at least $5$ in the rank formula.}
+  {}
+  {thm:hessian}
+\ReaderSymbol{sec:spectrum}{\Fp}
+  {Prime field}{Field}
+  {The field with $p$ elements.}
+  {}
+  {sec:spectrum}
+\ReaderSymbol{sec:spectrum}{F}
+  {Homogeneous cubic}{Cubic polynomial}
+  {A homogeneous cubic on $\Fp^k$.}
+  {}
+  {sec:spectrum}
+\ReaderSymbol{sec:spectrum}{k}
+  {Number of qudits}{Integer}
+  {The number of variables of the cubic.}
+  {}
+  {sec:spectrum}
+\ReaderSymbol{sec:spectrum}{u}
+  {Basis label or field element}{Vector in $\Fp^k$ or element of $\mathbb F_{p^k}$}
+  {Labels the basis states summed in $|F\rangle$, as a vector in $\Fp^k$. In the trace-cubic example it is an element of the field $\mathbb F_{p^k}$, the argument of the trace cubic.}
+  {}
+  {sec:spectrum}
+\ReaderSymbol{sec:spectrum}{\omega}
+  {Root of unity}{Complex number}
+  {$\omega=\exp(2\pi i/p)$.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:spectrum}{H_F}
+  {Hessian matrix}{Matrix}
+  {$H_F(v)$ is the matrix of second derivatives of $F$ at $v$.}
+  {}
+  {sec:spectrum}
+\ReaderSymbol{sec:spectrum}{v}
+  {Pauli labels}{Vectors in $\Fp^k$}
+  {The shift and phase labels of the Pauli operator $X(v)Z(w)$.}
+  {}
+  {sec:spectrum}
+\ReaderAlias{sec:spectrum}{v}{w}
+\ReaderSymbol{sec:spectrum}{X}
+  {Shift and phase operators}{Pauli operators}
+  {The qudit Pauli operators on several sites.}
+  {}
+  {sec:trades}
+\ReaderAlias{sec:spectrum}{X}{Z}
+\ReaderSymbol{sec:spectrum}{M_\alpha}
+  {Stabilizer Rényi entropy}{Entropy}
+  {The entropy of order $\alpha$ of the Pauli moduli, with natural logarithms.}
+  {}
+  {sec:spectrum}
+\ReaderAlias{sec:spectrum}{M_\alpha}{M_2}
+\ReaderSymbol{sec:spectrum}{\alpha}
+  {Entropy order}{Positive number}
+  {The order, positive and different from one.}
+  {}
+  {sec:spectrum}
+\ReaderSymbol{sec:spectrum}{\psi}
+  {Pure state}{State}
+  {A pure state of the qudits.}
+  {}
+  {sec:spectrum}
+\ReaderSymbol{sec:spectrum}{D}
+  {Hilbert dimension}{Integer}
+  {The dimension of the state space, here $D=p^k$.}
+  {}
+  {sec:spectrum}
+\ReaderUse{sec:spectrum}{prop:conic-input}{F_7}
+\ReaderSymbol{sec:spectrum}{C}
+  {Matrix polynomial of the binary formula}{Matrix}
+  {In the cited binary rank-reduction formula, $C(x)+C(x)^T$ replaces the Hessian.}
+  {}
+  {sec:spectrum}
+\ReaderSymbol{sec:spectrum}{T}
+  {Transpose}{Operation}
+  {Transpose of a matrix.}
+  {}
+  {sec:spectrum}
+\ReaderSymbol{sec:spectrum}{N_0}
+  {Rank counts}{Integers}
+  {The numbers of vectors $v$ whose Hessian has rank $0$ or $1$.}
+  {}
+  {thm:hessian}
+\ReaderAlias{sec:spectrum}{N_0}{N_1}
+\ReaderUse{thm:hessian}{sec:spectrum}{p}
+\ReaderUse{thm:hessian}{sec:spectrum}{F}
+\ReaderUse{thm:hessian}{sec:spectrum}{k}
+\ReaderUse{thm:hessian}{sec:spectrum}{H_F}
+\ReaderUse{thm:hessian}{sec:spectrum}{v}
+\ReaderUse{thm:hessian}{sec:spectrum}{X}
+\ReaderUse{thm:hessian}{sec:spectrum}{M_\alpha}
+\ReaderUse{thm:hessian}{sec:spectrum}{\alpha}
+\ReaderSymbol{thm:hessian}{r}
+  {Hessian rank}{Integer}
+  {$r(v)=\operatorname{rank}H_F(v)$; also the summation index over ranks.}
+  {}
+  {thm:hessian}
+\ReaderSymbol{thm:hessian}{N_r}
+  {Rank census}{Integer}
+  {The number of vectors $v$ with Hessian rank $r$.}
+  {}
+  {thm:hessian}
+\ReaderUse{proof-thm:hessian}{sec:spectrum}{p}
+\ReaderUse{proof-thm:hessian}{sec:spectrum}{F}
+\ReaderUse{proof-thm:hessian}{sec:spectrum}{k}
+\ReaderSymbol{proof-thm:hessian}{u}
+  {Basis label}{Vector in $\Fp^k$}
+  {Labels the basis states summed in $|F\rangle$.}
+  {}
+  {sec:spectrum}
+\ReaderUse{proof-thm:hessian}{sec:spectrum}{\omega}
+\ReaderUse{proof-thm:hessian}{sec:spectrum}{H_F}
+\ReaderUse{proof-thm:hessian}{sec:spectrum}{T}
+\ReaderSymbol{proof-thm:hessian}{x}
+  {Summation variables}{Scalars}
+  {The two scalar summation variables of the squared Gauss sum.}
+  {}
+  {thm:hessian}
+\ReaderAlias{proof-thm:hessian}{x}{y}
+\ReaderSymbol{proof-thm:hessian}{v}
+  {Shift label}{Vector in $\Fp^k$}
+  {The shift label of the Pauli operator.}
+  {}
+  {thm:hessian}
+\ReaderUse{proof-thm:hessian}{thm:hessian}{r}
+\ReaderSymbol{proof-thm:hessian}{w}
+  {Phase label}{Vector in $\Fp^k$}
+  {The phase label of the Pauli operator.}
+  {}
+  {thm:hessian}
+\ReaderSymbol{proof-thm:hessian}{c_v}
+  {Gradient}{Vector}
+  {$c_v=\nabla F(v)$.}
+  {}
+  {proof-thm:hessian}
+\ReaderUse{prop:spectra}{thm:hessian}{r}
+\ReaderUse{prop:spectra}{thm:hessian}{N_r}
+\ReaderUse{prop:spectra}{sec:spectrum}{p}
+\ReaderUse{prop:spectra}{sec:spectrum}{M_\alpha}
+\ReaderSymbol{prop:spectra}{s}
+  {Scalar logical coordinate}{Coordinate}
+  {The one logical coordinate outside the binary form.}
+  {}
+  {prop:conic-input}
+\ReaderUse{prop:spectra}{prop:conic-input}{F_7}
+\ReaderUse{proof-prop:spectra}{sec:spectrum}{H_F}
+\ReaderUse{proof-prop:spectra}{sec:spectrum}{v}
+\ReaderUse{proof-prop:spectra}{sec:spectrum}{p}
+\ReaderUse{proof-prop:spectra}{sec:spectrum}{\Fp}
+\ReaderSymbol{proof-prop:spectra}{a}
+  {Nonzero scalar}{Element of $\Fp$}
+  {A nonzero scalar; $H_F(av)=aH_F(v)$.}
+  {}
+  {proof-prop:spectra}
+\ReaderUse{lem:product-ceiling}{sec:spectrum}{p}
+\ReaderUse{lem:product-ceiling}{sec:spectrum}{M_\alpha}
+\ReaderSymbol{lem:product-ceiling}{D}
+  {Dimension}{Integer}
+  {The dimension of the pure state's space.}
+  {}
+  {lem:product-ceiling}
+\ReaderSymbol{lem:product-ceiling}{k}
+  {Number of qudits}{Integer}
+  {The total number of qudits.}
+  {}
+  {lem:product-ceiling}
+\ReaderSymbol{lem:product-ceiling}{a}
+  {Block size}{Integer}
+  {The number of qudits in one block of the bipartition.}
+  {}
+  {lem:product-ceiling}
+\ReaderUse{proof-lem:product-ceiling}{lem:product-ceiling}{D}
+\ReaderUse{proof-lem:product-ceiling}{sec:spectrum}{M_\alpha}
+\ReaderSymbol{proof-lem:product-ceiling}{P}
+  {Pauli operator}{Unitary operator}
+  {An operator of the orthogonal Pauli basis.}
+  {}
+  {proof-lem:product-ceiling}
+\ReaderSymbol{proof-lem:product-ceiling}{x_P}
+  {Squared Pauli modulus}{Number}
+  {$x_P=|\langle P\rangle|^2$.}
+  {}
+  {proof-lem:product-ceiling}
+\ReaderAlias{proof-lem:product-ceiling}{x_P}{x_I}
+\ReaderUse{cor:product-exclusion}{prop:conic-input}{F_7}
+\ReaderUse{proof-cor:product-exclusion}{prop:conic-input}{F_7}
+\ReaderUse{proof-cor:product-exclusion}{sec:spectrum}{p}
+\ReaderUse{proof-cor:product-exclusion}{sec:spectrum}{k}
+\ReaderUse{proof-cor:product-exclusion}{sec:spectrum}{M_\alpha}
+\ReaderSymbol{proof-cor:product-exclusion}{a}
+  {Block size}{Integer}
+  {The number of qudits in one block of the bipartition.}
+  {}
+  {lem:product-ceiling}
+
+% --- Factory comparison ---
+\ReaderSymbol{sec:factory}{\delta}
+  {Input error}{Probability}
+  {The total probability of a nonzero Z error on one raw input.}
+  {}
+  {eq:noise}
+\ReaderSymbol{sec:factory}{\rho_c}
+  {Noisy raw input}{Density operator}
+  {The noisy single-qudit cubic state of the noise model.}
+  {}
+  {eq:noise}
+\ReaderSymbol{sec:factory}{M_c}
+  {Raw magic state}{State}
+  {$|M_c\rangle=7^{-1/2}\sum_x\omega^{cx^3}|x\rangle$.}
+  {}
+  {eq:noise}
+\ReaderSymbol{sec:factory}{c}
+  {Cubic weight}{Element of $\mathbb F_7$}
+  {The coefficient of a single-qudit cubic phase.}
+  {}
+  {eq:noise}
+\ReaderSymbol{sec:factory}{e}
+  {Error label}{Error}
+  {A Z error: one label on a single input, or the vector of labels on the physical qudits.}
+  {}
+  {eq:noise}
+\ReaderSymbol{sec:factory}{x}
+  {Basis label}{Basis label}
+  {The basis label of a data qudit.}
+  {}
+  {sec:factory}
+\ReaderSymbol{sec:factory}{Z}
+  {Phase operator}{Pauli operator}
+  {The qudit phase error.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:factory}{\omega}
+  {Root of unity}{Complex number}
+  {A primitive seventh root of unity.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:factory}{L}
+  {Evaluation space}{Subspace}
+  {For the native block, the affine evaluation space of the fourteen points; in Table 1, $L=S+\langle\ell\rangle$.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:factory}{z}
+  {Code word}{Vector of $L$}
+  {A vector of $L$ summed in the logical plus state.}
+  {}
+  {sec:factory}
+\ReaderSymbol{sec:factory}{m}
+  {Ancilla outcome}{Element of $\mathbb F_7$}
+  {The outcome of the ancilla measurement in gate injection.}
+  {}
+  {sec:factory}
+\ReaderSymbol{sec:factory}{\one}
+  {All-ones vector}{Vector}
+  {The vector with every coordinate equal to one.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:factory}{E}
+  {Point matrix}{Matrix}
+  {The matrix of trade points, which reads off the logical error label.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:factory}{T}
+  {Transpose}{Operation}
+  {Transpose of a vector or matrix.}
+  {}
+  {sec:factory}
+\ReaderSymbol{sec:factory}{\delta_3}
+  {Error of a composite gate}{Probability}
+  {The error rate of a gate built from three sign gates, $(6/7)[1-(1-7\delta/6)^3]$.}
+  {}
+  {sec:factory}
+\ReaderSymbol{sec:factory}{F}
+  {Target cubic}{Cubic polynomial}
+  {The homogeneous cubic whose phase state is prepared.}
+  {}
+  {sec:factory}
+\ReaderSymbol{sec:factory}{r(F)}
+  {Weighted cubic rank}{Integer}
+  {The least number of terms in $F=\sum_ic_i\ell_i^3$.}
+  {}
+  {sec:factory}
+\ReaderSymbol{sec:factory}{\ell_i}
+  {Linear forms}{Linear forms}
+  {The nonzero linear forms whose cubes make up the target.}
+  {}
+  {sec:factory}
+\ReaderAlias{sec:factory}{\ell_i}{\ell}
+\ReaderSymbol{sec:factory}{c_i}
+  {Term weights}{Elements of $\Fp^*$}
+  {The nonzero coefficient of each cube.}
+  {}
+  {sec:factory}
+\ReaderSymbol{sec:factory}{i}
+  {Term index}{Index}
+  {Runs over the terms of a decomposition.}
+  {}
+  {sec:factory}
+\ReaderSymbol{sec:factory}{\Fp}
+  {Prime field}{Field}
+  {The field with $p$ elements; the factory uses $p=7$.}
+  {}
+  {sec:factory}
+\ReaderSymbol{sec:factory}{S}
+  {Stabilizer space}{Subspace}
+  {The X space of a module in Table 1.}
+  {}
+  {tab:modules}
+\ReaderSymbol{sec:factory}{P}
+  {Native acceptance}{Probability}
+  {The probability that the native factory accepts.}
+  {}
+  {proof-thm:factory}
+\ReaderSymbol{sec:factory}{A_w}
+  {Weight enumerator}{Integers}
+  {The number of vectors of weight $w$ in $L^\perp$.}
+  {}
+  {sec:factory}
+\ReaderSymbol{sec:factory}{w}
+  {Hamming weight}{Integer}
+  {The number of nonzero coordinates.}
+  {}
+  {sec:factory}
+\ReaderSymbol{sec:factory}{a}
+  {Probability of no error}{Number}
+  {$a=1-\delta$.}
+  {}
+  {proof-thm:factory}
+\ReaderUse{thm:factory}{sec:factory}{\delta}
+\ReaderSymbol{thm:factory}{q}
+  {Output infidelity}{Probability}
+  {The block infidelity of the native factory after acceptance.}
+  {}
+  {thm:factory}
+\ReaderUse{proof-thm:factory}{sec:factory}{\delta}
+\ReaderSymbol{proof-thm:factory}{q}
+  {Output infidelity}{Probability}
+  {The block infidelity of the native factory after acceptance.}
+  {}
+  {thm:factory}
+\ReaderUse{proof-thm:factory}{sec:factory}{P}
+\ReaderUse{proof-thm:factory}{sec:factory}{a}
+\ReaderUse{proof-thm:factory}{sec:factory}{e}
+\ReaderUse{proof-thm:factory}{sec:factory}{F}
+\ReaderUse{proof-thm:factory}{sec:factory}{Z}
+\ReaderSymbol{proof-thm:factory}{b}
+  {Coefficient vector}{Vector}
+  {The coefficient vector of a nonzero linear form.}
+  {}
+  {proof-thm:factory}
+\ReaderSymbol{proof-thm:factory}{\mu}
+  {Probability distributions}{Distributions}
+  {Distributions on the additive group of logical error labels.}
+  {}
+  {proof-thm:factory}
+\ReaderAlias{proof-thm:factory}{\mu}{\nu}
+\ReaderSymbol{proof-thm:factory}{\eta}
+  {Logical error label}{Vector}
+  {Labels the orthogonal states $Z(\eta)|F\rangle$.}
+  {}
+  {proof-thm:factory}
+\ReaderSymbol{lem:waring}{F_7}
+  {Conic logical cubics}{Cubic polynomials}
+  {The logical phases of the two conic codes.}
+  {}
+  {eq:normal-forms}
+\ReaderAlias{lem:waring}{F_7}{F_{11}}
+\ReaderUse{proof-lem:waring}{sec:factory}{F}
+\ReaderUse{proof-lem:waring}{sec:factory}{\ell_i}
+\ReaderUse{proof-lem:waring}{sec:factory}{c_i}
+\ReaderUse{proof-lem:waring}{sec:factory}{i}
+\ReaderSymbol{proof-lem:waring}{F_7}
+  {Conic logical cubics}{Cubic polynomials}
+  {The logical phases of the two conic codes.}
+  {}
+  {eq:normal-forms}
+\ReaderAlias{proof-lem:waring}{F_7}{F_{11}}
+\ReaderSymbol{proof-lem:waring}{r}
+  {Number of terms or Hessian rank}{Integer}
+  {The length of a shortest decomposition; in the last sentences, a Hessian rank.}
+  {}
+  {proof-lem:waring}
+\ReaderSymbol{proof-lem:waring}{v}
+  {Common zero}{Vector}
+  {A vector of the logical space on which the Hessian is evaluated.}
+  {}
+  {proof-lem:waring}
+\ReaderSymbol{proof-lem:waring}{N_0}
+  {Rank census}{Integers}
+  {The number of vectors with the given Hessian rank.}
+  {}
+  {thm:hessian}
+\ReaderAlias{proof-lem:waring}{N_0}{N_r}
+\ReaderSymbol{proof-lem:waring}{p}
+  {Qudit prime}{Prime}
+  {The prime dimension of each qudit.}
+  {}
+  {proof-lem:waring}
+
+% --- Chordal restriction ---
+\ReaderSymbol{sec:shadow}{A}
+  {Augmentation space}{Vector space}
+  {$A=\{y\in\mathbb F_{11}^6:\sum_iy_i=0\}$.}
+  {}
+  {sec:shadow}
+\ReaderSymbol{sec:shadow}{y}
+  {Pair coordinates}{Coordinates}
+  {Coordinates indexed by the six matching pairs.}
+  {}
+  {sec:shadow}
+\ReaderAlias{sec:shadow}{y}{y_i}
+\ReaderAlias{sec:shadow}{y}{y_j}
+\ReaderAlias{sec:shadow}{y}{y_k}
+\ReaderSymbol{sec:shadow}{i}
+  {Pair indices}{Indices}
+  {Indices of the six matching pairs.}
+  {}
+  {sec:shadow}
+\ReaderAlias{sec:shadow}{i}{j}
+\ReaderAlias{sec:shadow}{i}{k}
+\ReaderSymbol{sec:shadow}{\psi}
+  {Embedding}{Linear map}
+  {$\psi:A\to V_5$.}
+  {}
+  {sec:shadow}
+\ReaderSymbol{sec:shadow}{V_5}
+  {Irreducible constituents}{Representations}
+  {The five- and four-dimensional constituents of the logical space.}
+  {}
+  {sec:shadow}
+\ReaderAlias{sec:shadow}{V_5}{V_4}
+\ReaderSymbol{sec:shadow}{A_5}
+  {Alternating group}{Group}
+  {The stabilizer of the base matching, isomorphic to the alternating group on five letters.}
+  {}
+  {sec:shadow}
+\ReaderSymbol{sec:shadow}{h}
+  {Restricted cubic}{Cubic}
+  {$h=F\circ\psi$.}
+  {}
+  {sec:shadow}
+\ReaderSymbol{sec:shadow}{c}
+  {Conference cubic}{Cubic}
+  {The signed triangle sum of $B$ restricted to $A$.}
+  {}
+  {sec:shadow}
+\ReaderSymbol{sec:shadow}{F}
+  {Logical cubic}{Cubic polynomial}
+  {The logical cubic of the conic code.}
+  {}
+  {sec:trades}
+\ReaderSymbol{sec:shadow}{B}
+  {Conference matrix}{Symmetric matrix}
+  {Zero diagonal, entries $\pm1$ elsewhere, with $B^2=5I$.}
+  {}
+  {sec:shadow}
+\ReaderAlias{sec:shadow}{B}{B_{ij}}
+\ReaderAlias{sec:shadow}{B}{B_{jk}}
+\ReaderAlias{sec:shadow}{B}{B_{ki}}
+\ReaderSymbol{sec:shadow}{I}
+  {Identity matrix}{Matrix}
+  {The identity matrix.}
+  {}
+  {sec:shadow}
+\ReaderSymbol{sec:shadow}{e_i}
+  {Basis vectors}{Vectors}
+  {Standard basis vectors; $e_i-e_5$ is the basis of $A$.}
+  {}
+  {sec:shadow}
+\ReaderAlias{sec:shadow}{e_i}{e_5}
+\ReaderSymbol{sec:shadow}{C_2}
+  {Group of order two}{Group}
+  {The cyclic group of order two named in the cited title.}
+  {}
+  {sec:shadow}
+\ReaderUse{prop:shadow}{sec:shadow}{A}
+\ReaderUse{prop:shadow}{sec:shadow}{A_5}
+\ReaderUse{prop:shadow}{sec:shadow}{V_5}
+\ReaderUse{prop:shadow}{sec:shadow}{h}
+\ReaderSymbol{prop:shadow}{\one}
+  {Trivial constituent}{Representation}
+  {The one-dimensional trivial representation.}
+  {}
+  {prop:shadow}
+\ReaderSymbol{prop:shadow}{v_0}
+  {New linear coordinates}{Coordinates}
+  {Linear coordinates on $A$.}
+  {}
+  {prop:shadow}
+\ReaderAlias{prop:shadow}{v_0}{v_1}
+\ReaderAlias{prop:shadow}{v_0}{v_2}
+\ReaderAlias{prop:shadow}{v_0}{v_3}
+\ReaderAlias{prop:shadow}{v_0}{v_4}
+\ReaderSymbol{prop:shadow}{p}
+  {Field size}{Prime}
+  {The field size; at $p=7$, setting $s=0$ in the cubic gives $3J$.}
+  {}
+  {prop:shadow}
+\ReaderSymbol{prop:shadow}{s}
+  {Scalar logical coordinate}{Coordinate}
+  {The scalar coordinate of the normal form.}
+  {}
+  {prop:conic-input}
+\ReaderSymbol{prop:shadow}{J}
+  {Quartic invariant}{Invariant}
+  {The Hankel determinant of the quartic.}
+  {}
+  {eq:normal-forms}
+\ReaderSymbol{prop:shadow}{U_F}
+  {Logical gate}{Gate}
+  {The logical diagonal gate of the cubic.}
+  {}
+  {eq:logical}
+\ReaderSymbol{prop:shadow}{q}
+  {Involution}{Linear map}
+  {The involution on $A$ induced by $(01)(24)(35)$.}
+  {}
+  {prop:shadow}
+\ReaderSymbol{prop:shadow}{h_2}
+  {Second representative}{Cubic}
+  {$h_2=h\circ q$.}
+  {}
+  {prop:shadow}
+\ReaderUse{proof-prop:shadow}{sec:shadow}{A_5}
+\ReaderUse{proof-prop:shadow}{sec:shadow}{V_5}
+\ReaderUse{proof-prop:shadow}{sec:shadow}{h}
+\ReaderUse{proof-prop:shadow}{sec:shadow}{F}
+\ReaderUse{proof-prop:shadow}{prop:shadow}{h_2}
+\ReaderUse{proof-prop:shadow}{prop:shadow}{U_F}
+\ReaderSymbol{proof-prop:shadow}{p}
+  {Field size}{Prime}
+  {The field size; at $p=7$, setting $s=0$ in the cubic gives $3J$.}
+  {}
+  {prop:shadow}
+\ReaderSymbol{proof-prop:shadow}{q}
+  {Involution}{Linear map}
+  {The involution on $A$ induced by $(01)(24)(35)$. In the general Clifford step, $q$ is any invertible linear map.}
+  {}
+  {prop:shadow}
+\ReaderSymbol{proof-prop:shadow}{\widehat h_2}
+  {Normalized second cubic}{Cubic}
+  {The projectively normalized second chordal cubic.}
+  {}
+  {proof-prop:shadow}
+\ReaderAlias{proof-prop:shadow}{\widehat h_2}{\widehat}
+\ReaderSymbol{proof-prop:shadow}{u}
+  {Logical label}{Vector}
+  {A logical label.}
+  {}
+  {proof-prop:shadow}
+\ReaderSymbol{proof-prop:shadow}{z}
+  {Basis label}{Vector}
+  {A basis label of the five-qudit states.}
+  {}
+  {proof-prop:shadow}
+\ReaderSymbol{proof-prop:shadow}{v}
+  {Pauli labels}{Vectors}
+  {Labels of the shift and phase operators.}
+  {}
+  {proof-prop:shadow}
+\ReaderAlias{proof-prop:shadow}{v}{w}
+\ReaderSymbol{proof-prop:shadow}{X}
+  {Shift and phase operators}{Pauli operators}
+  {The qudit Pauli operators.}
+  {}
+  {sec:trades}
+\ReaderAlias{proof-prop:shadow}{X}{Z}
+\ReaderSymbol{proof-prop:shadow}{I}
+  {Identity}{Operator}
+  {The identity.}
+  {}
+  {proof-prop:shadow}
+\ReaderSymbol{proof-prop:shadow}{T}
+  {Transpose}{Operation}
+  {Transpose, here in the inverse transpose of $q$.}
+  {}
+  {proof-prop:shadow}
+\ReaderSymbol{sec:shadow}{\PGL_2}
+  {Projective linear group}{Group}
+  {The group of all projective changes of the line.}
+  {}
+  {sec:shadow}
+\ReaderAlias{sec:shadow}{\PGL_2}{\PGL}
+\ReaderSymbol{sec:shadow}{q}
+  {Involution}{Linear map}
+  {The involution on $A$ exchanging the two chordal members.}
+  {}
+  {prop:shadow}
+\ReaderUse{questions-suggested-by-the-construction}{sec:trades}{p}
+
+% --- Appendix: coordinates ---
+\ReaderSymbol{sec:finite-data}{p}
+  {Field size}{Prime}
+  {The prime of the example being recorded.}
+  {}
+  {sec:finite-data}
+\ReaderSymbol{sec:finite-data}{\Fp}
+  {Prime field}{Field}
+  {The field with $p$ elements.}
+  {}
+  {sec:finite-data}
+\ReaderUse{subsec-A.1}{sec:finite-data}{p}
+\ReaderSymbol{subsec-A.1}{X}
+  {Plane coordinates}{Homogeneous coordinates}
+  {Coordinates of the plane, in which the monomials are ordered.}
+  {}
+  {subsec-1.2}
+\ReaderAlias{subsec-A.1}{X}{Y}
+\ReaderAlias{subsec-A.1}{X}{Z}
+\ReaderSymbol{subsec-A.1}{u}
+  {Logical label}{Vector}
+  {The logical coefficient vector of the substitution.}
+  {}
+  {subsec-A.1}
+\ReaderSymbol{subsec-A.1}{a}
+  {Quartic coordinates}{Coordinates}
+  {Coordinates of the quartic $aS^4+4bS^3T+6cS^2T^2+4dST^3+eT^4$.}
+  {}
+  {prop:conic-input}
+\ReaderAlias{subsec-A.1}{a}{b}
+\ReaderAlias{subsec-A.1}{a}{c}
+\ReaderAlias{subsec-A.1}{a}{d}
+\ReaderAlias{subsec-A.1}{a}{e}
+\ReaderSymbol{subsec-A.1}{s}
+  {Scalar logical coordinate}{Coordinate}
+  {The scalar logical coordinate.}
+  {}
+  {prop:conic-input}
+\ReaderSymbol{subsec-A.1}{z_0}
+  {Octavic coordinates}{Coordinates}
+  {Binomially normalized coefficients of the octavic: the coefficient of $S^{8-i}T^i$ is $\binom8iz_i$.}
+  {}
+  {prop:conic-input}
+\ReaderAlias{subsec-A.1}{z_0}{z_1}
+\ReaderAlias{subsec-A.1}{z_0}{z_2}
+\ReaderAlias{subsec-A.1}{z_0}{z_3}
+\ReaderAlias{subsec-A.1}{z_0}{z_4}
+\ReaderAlias{subsec-A.1}{z_0}{z_5}
+\ReaderAlias{subsec-A.1}{z_0}{z_6}
+\ReaderAlias{subsec-A.1}{z_0}{z_7}
+\ReaderAlias{subsec-A.1}{z_0}{z_8}
+\ReaderSymbol{subsec-A.1}{f}
+  {Binary forms}{Binary forms}
+  {Forms of degrees $m$ and $n$.}
+  {}
+  {subsec-A.1}
+\ReaderAlias{subsec-A.1}{f}{g}
+\ReaderSymbol{subsec-A.1}{r}
+  {Transvectant order}{Integer}
+  {The order of the transvectant $(f,g)_r$.}
+  {}
+  {subsec-A.1}
+\ReaderAlias{subsec-A.1}{r}{(f,g)_r}
+\ReaderSymbol{subsec-A.1}{m}
+  {Degrees}{Integers}
+  {The degrees of $f$ and $g$.}
+  {}
+  {subsec-A.1}
+\ReaderAlias{subsec-A.1}{m}{n}
+\ReaderSymbol{subsec-A.1}{j}
+  {Summation index}{Index}
+  {Runs from $0$ to $r$.}
+  {}
+  {subsec-A.1}
+\ReaderSymbol{subsec-A.1}{S}
+  {Binary variables}{Variables}
+  {The variables of the binary forms.}
+  {}
+  {subsec-A.1}
+\ReaderAlias{subsec-A.1}{S}{T}
+
+% --- Appendix: classification and distance ---
+\ReaderUse{subsec-A.2}{sec:finite-data}{p}
+\ReaderSymbol{subsec-A.2}{\dim L}
+  {Dimension of L}{Integer}
+  {The dimension of the affine evaluation space.}
+  {}
+  {sec:trades}
+\ReaderSymbol{subsec-A.2}{\dim L'}
+  {Dimension of the subcode space}{Integer}
+  {The dimension of the subcode space $L'$.}
+  {}
+  {subsec-A.2}
+\ReaderSymbol{subsec-A.2}{L}
+  {Evaluation space}{Subspace}
+  {The affine evaluation space of the trade.}
+  {}
+  {sec:trades}
+\ReaderSymbol{subsec-A.2}{L'}
+  {Subcode space}{Subspace}
+  {A subspace of $L$ containing $\one$, of dimension at least three.}
+  {}
+  {subsec-A.2}
+\ReaderSymbol{subsec-A.2}{\one}
+  {All-ones vector}{Vector}
+  {The vector with every coordinate equal to one.}
+  {}
+  {sec:trades}
+\ReaderSymbol{subsec-A.2}{R(L')}
+  {Maximal admissible X space}{Subspace}
+  {$R(L')=\{s\in L':T(s,L',L')=0\}$.}
+  {}
+  {subsec-A.2}
+\ReaderAlias{subsec-A.2}{R(L')}{R}
+\ReaderSymbol{subsec-A.2}{s}
+  {Stabilizer vector}{Vector}
+  {A vector of $L'$ tested for membership in $R(L')$.}
+  {}
+  {subsec-A.2}
+\ReaderSymbol{subsec-A.2}{T}
+  {Trilinear form}{Trilinear form}
+  {The signed sum of coordinatewise products of three vectors.}
+  {}
+  {thm:trade-code}
+\ReaderSymbol{subsec-A.2}{e_i}
+  {Standard basis vectors}{Vectors}
+  {A weight-two error is their difference.}
+  {}
+  {subsec-A.2}
+\ReaderAlias{subsec-A.2}{e_i}{e_j}
+\ReaderSymbol{subsec-A.2}{i}
+  {Column indices}{Indices}
+  {Two physical coordinates.}
+  {}
+  {subsec-A.2}
+\ReaderAlias{subsec-A.2}{i}{j}
+
+% --- References ---
+\ReaderSymbol{references}{C_2}
+  {Group of order two}{Group}
+  {The cyclic group of order two named in the title.}
+  {}
+  {references}
+\ReaderSymbol{paper-start}{[[2p,p-1,2]]_p}
+  {Code parameters}{Code}
+  {$2p$ physical qudits of dimension $p$, $p-1$ logical qudits, distance two.}
+  {}
+  {paper-start}
+\ReaderSymbol{sec:trades}{[[n,k,d]]_p}
+  {Code parameters}{Code}
+  {$[[n,k,d]]_p$: $n$ physical qudits of dimension $p$, $k$ logical qudits and distance $d$.}
+  {}
+  {sec:trades}
+\ReaderAlias{sec:trades}{[[n,k,d]]_p}{[[2p,p-1,2]]_p}
+\ReaderAlias{sec:trades}{[[n,k,d]]_p}{[[14,6,2]]_7}
+\ReaderAlias{sec:trades}{[[n,k,d]]_p}{[[22,10,2]]_{11}}
+\ReaderSymbol{thm:trade-code}{[[2p,p-1,2]]_p}
+  {Code parameters}{Code}
+  {$[[n,k,d]]_p$: $n$ physical qudits of dimension $p$, $k$ logical qudits and distance $d$.}
+  {}
+  {sec:trades}
+\ReaderSymbol{prop:translation}{[[2p,p-1,2]]_p}
+  {Code parameters}{Code}
+  {$[[n,k,d]]_p$: $n$ physical qudits of dimension $p$, $k$ logical qudits and distance $d$.}
+  {}
+  {sec:trades}
+\ReaderUse{proof-thm:trade-code}{thm:trade-code}{c_i}
+\ReaderSymbol{proof-thm:hessian}{\nabla}
+  {Gradient}{Operator}
+  {The vector of first derivatives.}
+  {}
+  {proof-thm:hessian}
+\ReaderSymbol{thm:hessian}{\rk}
+  {Rank and image}{Operators}
+  {The rank and the image of a matrix.}
+  {}
+  {thm:hessian}
+\ReaderAlias{thm:hessian}{\rk}{\im}
+\ReaderUse{proof-thm:hessian}{thm:hessian}{\rk}
+\ReaderSymbol{sec:factory}{+_L}
+  {Logical plus state label}{Label}
+  {In $|+_L\rangle$, the $L$ marks a logical state, not the subspace.}
+  {}
+  {sec:factory}
+\ReaderSymbol{cor:product-exclusion}{\mathbb F_7}
+  {Finite fields}{Fields}
+  {The prime fields with $7$ and $11$ elements; a star marks the nonzero elements.}
+  {}
+  {cor:product-exclusion}
+\ReaderAlias{cor:product-exclusion}{\mathbb F_7}{\mathbb F_{11}}
+\ReaderAlias{cor:product-exclusion}{\mathbb F_7}{\mathbb F_7^*}
+\ReaderSymbol{paper-start}{\mathbb F_7}
+  {Finite fields}{Fields}
+  {The prime fields with $7$ and $11$ elements; a star marks the nonzero elements.}
+  {}
+  {paper-start}
+\ReaderAlias{paper-start}{\mathbb F_7}{\mathbb F_{11}}
+\ReaderAlias{paper-start}{\mathbb F_7}{\mathbb F_7^*}
+\ReaderSymbol{sec:factory}{\mathbb F_7}
+  {Finite fields}{Fields}
+  {The prime fields with $7$ and $11$ elements; a star marks the nonzero elements.}
+  {}
+  {sec:factory}
+\ReaderAlias{sec:factory}{\mathbb F_7}{\mathbb F_{11}}
+\ReaderAlias{sec:factory}{\mathbb F_7}{\mathbb F_7^*}
+\ReaderSymbol{sec:shadow}{\mathbb F_7}
+  {Finite fields}{Fields}
+  {The prime fields with $7$ and $11$ elements; a star marks the nonzero elements.}
+  {}
+  {sec:shadow}
+\ReaderAlias{sec:shadow}{\mathbb F_7}{\mathbb F_{11}}
+\ReaderAlias{sec:shadow}{\mathbb F_7}{\mathbb F_7^*}
+\ReaderSymbol{proof-prop:shadow}{\mathbb F_7}
+  {Finite fields}{Fields}
+  {The prime fields with $7$ and $11$ elements; a star marks the nonzero elements.}
+  {}
+  {proof-prop:shadow}
+\ReaderAlias{proof-prop:shadow}{\mathbb F_7}{\mathbb F_{11}}
+\ReaderAlias{proof-prop:shadow}{\mathbb F_7}{\mathbb F_7^*}
+\ReaderSymbol{prop:shadow}{\mathbb F_7}
+  {Finite fields}{Fields}
+  {The prime fields with $7$ and $11$ elements; a star marks the nonzero elements.}
+  {}
+  {prop:shadow}
+\ReaderAlias{prop:shadow}{\mathbb F_7}{\mathbb F_{11}}
+\ReaderAlias{prop:shadow}{\mathbb F_7}{\mathbb F_7^*}
+\ReaderSymbol{subsec-1.2}{\mathbb P^1}
+  {Projective line}{Projective line}
+  {The projective line over $\Fp$, with $p+1$ points.}
+  {}
+  {subsec-1.2}
+\ReaderSymbol{lem:waring}{r}
+  {Weighted cubic rank}{Integer}
+  {$r(F)$, the least number of terms in a weighted sum of cubes.}
+  {}
+  {sec:factory}
+\ReaderSymbol{tab:modules}{\ell}
+  {Logical row}{Vector}
+  {The one logical row of a module: $L=S+\langle\ell\rangle$.}
+  {}
+  {tab:modules}
+\ReaderSymbol{tab:modules}{x}
+  {Evaluation coordinate}{Vector}
+  {The list of evaluation points of the module; $\langle1,x\rangle$ is spanned by the all-ones vector and this list.}
+  {}
+  {tab:modules}
+\ReaderSymbol{rs:binary}{x}
+  {Argument of the binary matrix}{Vector}
+  {The argument of $C(x)$ in the binary rank-reduction formula.}
+  {}
+  {rs:binary}
+\ReaderSymbol{sec:shadow}{\one}
+  {Trivial constituent}{Representation}
+  {The one-dimensional trivial constituent in $\one\oplus V_4\oplus V_5$.}
+  {}
+  {prop:shadow}
+\ReaderSymbol{sec:shadow}{F_{11}}
+  {Conic logical cubic}{Cubic polynomial}
+  {The logical phase of the conic code over $\mathbb F_{11}$, on the ten-dimensional logical space.}
+  {}
+  {eq:normal-forms}
+\ReaderSymbol{rs:xyz}{x}
+  {Coordinates of the product phases}{Variables}
+  {The variables of each of the two disjoint $xyz$ phases at $p=7$.}
+  {}
+  {rs:xyz}
+\ReaderAlias{rs:xyz}{x}{y}
+\ReaderAlias{rs:xyz}{x}{z}

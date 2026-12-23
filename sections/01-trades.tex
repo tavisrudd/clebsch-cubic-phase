@@ -1,4 +1,4 @@
-\section{Signed trades as quantum codes}\label{sec:trades}
+\section{Signed trades as quantum codes}\label{sec:trades}\ReaderCites{watson,bravyihaah,haah,cab,krishna,kalra,mds}
 A transversal gate acts separately at each physical site, yet it can induce a
 phase coupling many logical qudits. Such a gate can prepare a whole multiqudit
 resource in one error-detecting block. This raises two questions: how can the
@@ -84,7 +84,7 @@ as a polynomial function on $L$; degrees are less than $p$.
 Polarization, using $2,3\ne0$, gives $T_w(s,L,L)=0$.
 This condition also kills the lower terms because $s\in L$, proving sufficiency.
 \proves{thm:trade-code}
-\end{proof}
+\end{proof}\ReaderCites{watson,cab,krishna}
 
 For qubits, Bravyi--Haah triorthogonality~\cite[Definition 1]{bravyihaah}
 requires even overlaps of all row pairs and row triples of a generator matrix,
@@ -119,7 +119,7 @@ $\dim L=p$. Its code is $[[2p,p-1,2]]_p$, and its logical cubic is
 The quadratic form $q$ has rank $p-2$. Moreover
 $\dim L^{\circ2}=2p-1$; every preserving physical cubic weight is a scalar
 multiple of the sheet-sign vector.
-\end{proposition}
+\end{proposition}\ReaderInteractive{trade}
 \begin{proof}
 The sheets lie in the disjoint affine hyperplanes $\sigma=1,2$.
 Within a sheet the points are distinct, and their differences span
@@ -202,6 +202,6 @@ ranks and both polynomial identities. The signed-trade theorem then supplies
 the code and gate. These are finite polynomial and linear-algebra checks;
 the evidence record gives the independent reconstruction and its limits.
 \proves{prop:conic-input}\uses{thm:trade-code}\evidence{conic-input}
-\end{proof}
+\end{proof}\ReaderCites{tradegeometry}
 The invariant here is the logical phase itself. This differs from using
 invariant theory to study weight enumerators~\cite{kalra}; the comparison concerns these particular binary-form phases.

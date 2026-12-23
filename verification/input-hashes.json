@@ -1,7 +1,7 @@
 {
   "supplement/REPRODUCING.md": {
-    "bytes": 6471,
-    "sha256": "ea4711a8b2c4d28498443f4420ee5657ac0f7b915ab210f30562361864e27ef9"
+    "bytes": 6533,
+    "sha256": "349219cfdcfcb0bf5d13e2e9338fa96cde14561b2e1e047b1c02c7989209110b"
   },
   "supplement/classification/conic.py": {
     "bytes": 8957,
@@ -237,7 +237,7 @@
   },
   "supplement/factory/SHA256SUMS": {
     "bytes": 418,
-    "sha256": "2f16d5573d3e132f90ee9e799cfdcb1f94e465a33fd53ce49e45b56b9e9aa017"
+    "sha256": "4bc1590362ac291d5e7d8c1838697e8f623b7b1192d2eb5bdb9674415ef7b764"
   },
   "supplement/factory/benchmark.py": {
     "bytes": 12283,

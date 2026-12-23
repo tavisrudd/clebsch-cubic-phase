@@ -1,16 +1,13 @@
 cff-version: 1.2.0
-message: "Please cite the archived manuscript using the version DOI below."
-type: article
+message: "Please cite the archived manuscript using the concept DOI below."
 title: "Strength-Two Trades and Transversal Cubic Gates: The Clebsch Cubic-Phase Codes and Their Magic"
 authors:
   - family-names: Rudd
     given-names: Tavis
     orcid: "https://orcid.org/0009-0003-6405-3275"
     affiliation: Independent researcher
-version: 0.1.0
-date-released: 2026-09-08
 license: CC-BY-4.0
-doi: 10.5281/zenodo.22666173
+doi: 10.5281/zenodo.22666172
 url: "https://github.com/tavisrudd/clebsch-cubic-phase"
 identifiers:
   - type: doi

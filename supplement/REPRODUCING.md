@@ -96,8 +96,9 @@ codes or code switching.
 From `supplement/classification`, `python3 test3a_verify.py 7 11 13` rebuilds
 reported matching hits independently of the Rust trade search. It invokes the
 compiled census program for exact small cases. The `p=13` Hessian sample has
-20000 vectors and is not an exact rank distribution; new `p=11,13` X-distance
-values are upper bounds. Raw records and tensors are in `out/`.
+20000 vectors and is not an exact rank distribution. The script also computes
+`d_X = min wt(L \ <1>)`, exactly for `p=7` and as a sampled upper bound for
+`p=11,13`. Raw records and tensors are in `out/`.
 
 ## Chordal restriction
 

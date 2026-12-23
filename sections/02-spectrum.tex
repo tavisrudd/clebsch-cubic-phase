@@ -1,4 +1,4 @@
-\section{The Hessian spectrum and product exclusion}\label{sec:spectrum}
+\section{The Hessian spectrum and product exclusion}\label{sec:spectrum}\ReaderCites{leone,wangli,chen,dai,alltop,klappenecker,damski,feng,knipfer}
 Clifford operations permute Pauli operators up to phase. The moduli of a state's
 Pauli expectations therefore survive every Clifford change of frame and can
 obstruct conversion to independent resources. Their fourth moment will give a
@@ -47,9 +47,9 @@ The radical contributes $p^{k-r(v)}$, proving the modulus formula.
 There are $p^{r(v)}$ admissible $w$ for each $v$; summing their powers proves
 \eqref{eq:rank-entropy}.
 \proves{thm:hessian}
-\end{proof}
+\end{proof}\ReaderCites{kagamihara}
 
-Kagamihara--Tsuchiya~\cite[Theorem 1]{kagamihara} give the binary
+\ReaderScope{rs:binary}{The binary rank formula}Kagamihara--Tsuchiya~\cite[Theorem 1]{kagamihara} give the binary
 rank-reduction formula, with $C(x)+C(x)^T$ replacing the odd-characteristic
 Hessian. Chen--Yan--Zhou~\cite{chen} supply related hypergraph-state moment
 methods. We use the established rank-reduction method in odd characteristic;
@@ -57,7 +57,7 @@ the contribution below is the geometric evaluation and its resource consequences
 For example, a single-qudit cubic $F(u)=u^3$ has rank zero at $u=0$ and rank
 one at all other points. Thus $N_0=1$, $N_1=p-1$, and
 $M_2=\log(p^2/(2p-1))$. Tensor products add these entropies. The same formula
-now turns the multivariate rank counts into an exact resource comparison.
+now turns the multivariate rank counts into an exact resource comparison.\ReaderScopeEnd
 
 \begin{proposition}[Exact conic spectra]\label{prop:spectra}
 \coverage{absent}\uses{prop:conic-input,thm:hessian}\evidence{rank-census}
@@ -135,7 +135,7 @@ Pauli moduli, so it preserves $M_2$.
 \proves{cor:product-exclusion}\uses{prop:spectra,lem:product-ceiling}\evidence{magic-comparison}
 \end{proof}
 
-Two disjoint $xyz$ phases at $p=7$ have
+\ReaderScope{rs:xyz}{The comparison phases}Two disjoint $xyz$ phases at $p=7$ have
 $M_2=8.8047\ldots$, also below $F_7$.
 The trace cubic $F(u)=\Tr_{\mathbb F_{p^k}/\Fp}(u^3)$ has full Hessian rank
 at every nonzero $u$, by nondegeneracy of the trace pairing, and hence
@@ -145,4 +145,4 @@ Feng--Luo~\cite[Proposition 2 and Appendix C]{feng} prove single-prime
 L1 optimality among diagonal gates. Neither that result nor the L1 ceiling
 of~\cite{damski} is an unrestricted $M_2$ maximality theorem.
 The conjecture in~\cite{knipfer} concerns two prime-dimensional qudits;
-we do not extend its attribution to arbitrary $k$.
+we do not extend its attribution to arbitrary $k$.\ReaderScopeEnd

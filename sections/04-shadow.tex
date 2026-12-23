@@ -1,4 +1,4 @@
-\section{A chordal restriction of the logical cubic}\label{sec:shadow}
+\section{A chordal restriction of the logical cubic}\label{sec:shadow}\ReaderCites{shadowgeometry}
 The logical cubic also provides an interface with the invariant pencil in
 \emph{Chordal and Conference Cubics: Reconstruction and a Residual
 $C_2$-Torsor}~\cite{shadowgeometry}. A restriction of a logical polynomial
@@ -71,11 +71,13 @@ For sheet reversal, homogeneity gives $F(-u)=-F(u)$, so coordinate
 negation conjugates $U_F$ to $U_F^{-1}$ and sends $|F\rangle$ to
 $|-F\rangle$. The $q$-exchange identity is on the shadow, not a claim about all extensions
 to the full ten-qudit gate.
-\proves{prop:shadow}\uses{prop:conic-input,thm:hessian}\evidence{shadow,shadow-normalization}
-\end{proof}
+\proves{prop:shadow}\uses{thm:trade-code,prop:conic-input,thm:hessian}\evidence{shadow,shadow-normalization}
+\end{proof}\ReaderCites{shadowgeometry}
 The singular scheme of the Hankel cubic is a rational normal quartic;
 its twelve $\mathbb F_{11}$-points are not the entire scheme.
-The existing lift test rules out the identity-on-complement extension.
+The extension of $\psi q\psi^{-1}$ from $V_5$ by the identity on $\one\oplus V_4$
+does not preserve $F_{11}$ up to a scalar
+(\nolinkurl{supplement/classification/shadow/step8_torsors.py}).
 For geometric lifts, checking all $1320$ elements of $\PGL_2(11)$ gives
 exactly $60$ that preserve $V_5$, namely the reconstructed $A_5$.
 Their restrictions have determinant $1$, whereas $\det q=-1$ on $A$.

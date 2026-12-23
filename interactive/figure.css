@@ -1,0 +1,6 @@
+.ccp .ccp-bars { max-width:30rem; margin:.4em auto }
+.ccp .ccp-native { fill:var(--blue) }
+.ccp .ccp-bound { fill:color-mix(in srgb,var(--rust) 35%,transparent); stroke:var(--rust); stroke-width:1; stroke-dasharray:4 3 }
+.ccp .ccp-built { fill:var(--rust) }
+.ccp output { font-variant-numeric:tabular-nums }
+.ccp td { white-space:nowrap }

@@ -21,9 +21,11 @@ digraph dependencies {
   "lem:waring" -> "thm:factory" [style=dashed, label="uses"];
   "magic-comparison" -> "cor:product-exclusion" [style=dotted, label="evidence"];
   "magic-comparison" -> "cor:product-exclusion" [style=dotted, label="evidence"];
+  "prop:conic-input" -> "lem:waring" [style=solid, label="logical"];
   "prop:conic-input" -> "prop:shadow" [style=solid, label="logical"];
   "prop:conic-input" -> "prop:shadow" [style=dashed, label="uses"];
   "prop:conic-input" -> "prop:spectra" [style=dashed, label="uses"];
+  "prop:conic-input" -> "thm:factory" [style=solid, label="logical"];
   "prop:spectra" -> "cor:product-exclusion" [style=solid, label="logical"];
   "prop:spectra" -> "cor:product-exclusion" [style=dashed, label="uses"];
   "prop:spectra" -> "lem:waring" [style=solid, label="logical"];
@@ -36,12 +38,14 @@ digraph dependencies {
   "shadow" -> "prop:shadow" [style=dotted, label="evidence"];
   "shadow-normalization" -> "prop:shadow" [style=dotted, label="evidence"];
   "shadow-normalization" -> "prop:shadow" [style=dotted, label="evidence"];
+  "thm:hessian" -> "lem:waring" [style=solid, label="logical"];
   "thm:hessian" -> "prop:shadow" [style=solid, label="logical"];
   "thm:hessian" -> "prop:shadow" [style=dashed, label="uses"];
   "thm:hessian" -> "prop:spectra" [style=solid, label="logical"];
   "thm:hessian" -> "prop:spectra" [style=dashed, label="uses"];
   "thm:trade-code" -> "prop:conic-input" [style=solid, label="logical"];
   "thm:trade-code" -> "prop:conic-input" [style=dashed, label="uses"];
+  "thm:trade-code" -> "prop:shadow" [style=solid, label="logical"];
   "thm:trade-code" -> "prop:translation" [style=solid, label="logical"];
   "thm:trade-code" -> "prop:translation" [style=dashed, label="uses"];
   "thm:trade-code" -> "thm:factory" [style=solid, label="logical"];

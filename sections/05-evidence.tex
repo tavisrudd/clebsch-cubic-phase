@@ -1,4 +1,4 @@
-\section{Finite data and verification boundary}\label{sec:finite-data}
+\section{Finite data and verification boundary}\label{sec:finite-data}\ReaderCites{tradegeometry,campbell2014}\ReaderFocus{prop:conic-input}
 The arguments proving the signed-moment dictionary, translation family,
 Hessian formula, product ceiling and interval comparison are given in the
 text. The conic matrices, polynomial identities, exact spectra and shadow
@@ -64,7 +64,6 @@ or all Clifford-equivalent codes. Every hit has the signed moment condition,
 $\dim L=p$ and Schur-square dimension $2p-1$.
 The $p=13$ hit gives $[[26,12,2]]_{13}$; its stored 20000-vector Hessian
 sample is not an exhaustive spectrum or a proved minimum-rank bound.
-The new $p=11$ and $p=13$ X-distance estimates are only upper bounds.
 
 The fixed-space distance search uses all $L'\subseteq L$ containing $\one$
 with $\dim L'\geq3$. Put
@@ -85,8 +84,8 @@ For comparison, evaluation on all of $\Fp$ with X-space
 $\operatorname{RS}_2$ gives the length-$p$ distance-three rows
 $[[7,1,3]]_7$, $[[11,3,3]]_{11}$ and $[[13,4,3]]_{13}$ in the recorded
 polynomial-code search. They are distinct from Campbell's length-$(p-1)$
-construction~\cite{campbell2014}; their checks belong to the strengthening
-bundle.
+construction~\cite{campbell2014}; their checks are in
+\nolinkurl{supplement/classification/test3c_rs.py}.
 The exhaustive negative has an internal count check and recorded tally,
 but no independent full second implementation.
 
@@ -94,7 +93,7 @@ but no independent full second implementation.
 The machine-readable evidence registry in \texttt{verification/evidence.json}
 records the exact repository paths, checksums, byte counts, replay commands,
 search domains and limits. The inputs are the committed reconstruction,
-spectrum, strengthening and shadow bundles, together with the factory benchmark. The factory certificate contains all native and
+spectrum, classification and shadow bundles, together with the factory benchmark. The factory certificate contains all native and
 primitive enumerators, exact rational sample values and interval constants.
 Its checks compare primal enumeration with MacWilliams transforms and
 synthesis-kernel enumeration with the Fourier expression; no random seed or

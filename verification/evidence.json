@@ -25,7 +25,7 @@
       "supplement/classification/search/target/release/conic-search dist3",
       "supplement/classification/search/target/release/conic-search trades 19"
     ],
-    "limits": "Full source enumeration through p=19; p13 spectrum sampled, new p11/p13 X-distances only upper bounds. Distance search has one implementation and a domain-count check. Full p19 search about five minutes on 24 cores.",
+    "limits": "Full source enumeration through p=19; p13 spectrum sampled, X-distance min wt(L \\ <1>) exact for p=7, a sampled upper bound for p=11/13. Distance search has one implementation and a domain-count check. Full p19 search about five minutes on 24 cores.",
     "role": "Conic source, other spectra, distance search and exact entropy comparisons"
   },
   "rank-census": {

@@ -1,4 +1,4 @@
-\section{A bounded factory comparison}\label{sec:factory}
+\section{A bounded factory comparison}\label{sec:factory}\ReaderCites{campbellhoward,liyeh}
 The resource-count question is different from the entropy question. We compare
 preparing and purifying the whole six-qudit phase with purifying independent
 single-qudit primitives and then compiling it. This is the synthillation
@@ -95,8 +95,8 @@ The raw signed decompositions have one zero row, giving the upper bounds.
 For a cubic phase the Pauli-modulus multiplicity at $p^{-r/2}$ is $N_rp^r$,
 so the histogram recovers the rank census. Clifford invariance therefore
 preserves every input to the lower-bound argument.
-\proves{lem:waring}\uses{prop:spectra}\evidence{rank-census,conic-input}
-\end{proof}
+\proves{lem:waring}\uses{prop:spectra,prop:conic-input,thm:hessian}\evidence{rank-census,conic-input}
+\end{proof}\ReaderCites{heyfron}
 A weighted cube is implemented by Clifford computation of $\ell_i$, one
 weighted cubic gate, and uncomputation. This signature-tensor synthesis
 framework is explicit in Heyfron--Campbell~\cite[Section IV]{heyfron};
@@ -117,7 +117,7 @@ less than $16.116$. Every separate construction in the sign-only menu
 with block infidelity at most $q$ costs at least $54$ raw inputs per output;
 in the weighted relaxation it costs at least $36$.
 Feasible separate constructions meeting this target exist throughout the interval.
-\end{theorem}
+\end{theorem}\ReaderInteractive{factory}
 \begin{proof}
 Write $a=1-\delta$ and $P$ for native acceptance. Single errors are rejected.
 Every accepted weight-two error is harmful, since the evaluation points are
@@ -161,8 +161,8 @@ giving error at most $35\delta^3/a^7$; thirteen give
 $455\delta^3/a^7<(91/6)\delta^2$ throughout the interval.
 A union bound suffices for these feasible upper estimates; the lower bound
 already allowed cancellations.
-\proves{thm:factory}\uses{thm:trade-code,lem:waring}\evidence{factory}
-\end{proof}
+\proves{thm:factory}\uses{thm:trade-code,prop:conic-input,lem:waring}\evidence{factory}
+\end{proof}\ReaderCites{cab,campbell2014}
 
 At $\delta=0.01$ the exact enumerator calculation gives the comparison below.
 The separate rows are feasible constructions, not claims to attain their

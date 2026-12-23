@@ -1,0 +1,77 @@
+{
+  "context": "Signed orthogonality conditions are a known way to make a cubic gate applied separately to each physical qudit act as a gate on the encoded ones. This paper studies two small codes of this kind, over the primes 7 and 11, each built from a [signed trade](term:trade), whose logical phase comes from finite geometry and couples the logical qudits. It asks what the resulting [magic state](term:magic) is worth: whether it can be rearranged into independent pieces, and how many [raw inputs](term:raw) it costs to prepare.",
+  "figure": {
+    "title": "Move the input error",
+    "text": "For the six-qudit state over \\(\\mathbb F_7\\), move the input error between 0.0001 and 0.01 and switch how raw inputs are counted. The table gives values, computed exactly and rounded, for the joint factory and for one separate construction; the number to beat is the theorem's lower bound, which covers every separate construction in the menu."
+  },
+  "results": [
+    [
+      "thm:factory",
+      "six qudits over \\(\\mathbb F_7\\), independent uniform Z noise of at most 1%, ideal Clifford operations, a specified menu of separate distillers"
+    ],
+    [
+      "cor:product-exclusion",
+      "excludes products across any bipartition, after any Clifford change of frame"
+    ]
+  ],
+  "matters": [
+    "For the six-qudit state over \\(\\mathbb F_7\\), with independent uniform Z noise of at most 1% and ideal Clifford operations, joint preparation takes fewer than 16.116 [raw inputs](term:raw) on average. At the same or lower block infidelity (the probability that the output block is wrong), the specified menu of separate distillers takes at least 54, or at least 36 when every nonzero cubic weight costs one ([comparison](result:thm:factory)).",
+    "The comparison counts raw magic inputs only, so it is not a total overhead statement. Pooled distillation and unrestricted adaptive preparation are left open.",
+    "The ten-qudit state over \\(\\mathbb F_{11}\\) cannot be turned into a product by any Clifford change of frame, that is, by any Clifford operation on the whole state, ([product exclusion](result:cor:product-exclusion)). The same entropy test does not settle the six-qudit state over \\(\\mathbb F_7\\)."
+  ],
+  "related": [
+    {
+      "paper": "clebsch-factorization",
+      "relation": "Studies the matching quotients whose trades give the two conic codes here."
+    },
+    {
+      "paper": "chordal-conference-reconstruction",
+      "relation": "Supplies the pencil of chordal and conference cubics that contains the five-qudit restriction of the logical phase."
+    },
+    {
+      "paper": "mds-css-transversal-groups",
+      "relation": "Classifies transversal logical groups of MDS–CSS codes using the same Schur-square conductor; the codes here need the full triple product."
+    }
+  ],
+  "terms": {
+    "trade": {
+      "title": "Strength-two signed trade",
+      "text": "A list of distinct points, each with a sign, such that the signed count, the signed sum of the points and the signed sum of their quadratic monomials all vanish mod \\(p\\). The signed third moment need not vanish, and it becomes the logical phase.",
+      "pictures": [
+        {
+          "image": "terms/signed-trade.svg",
+          "alt": "Five points on a positive sheet joined by dashed lines to five points on a negative sheet, each shifted by the same vector t",
+          "caption": "The translation trade at p = 5: the second sheet is the first shifted by t."
+        }
+      ],
+      "more": {
+        "text": "Watson and coauthors on signed orthogonality for qudit codes",
+        "url": "https://arxiv.org/abs/1503.08800"
+      }
+    },
+    "magic": {
+      "title": "Magic state and its entropy",
+      "text": "A state that stabilizer operations cannot prepare, and that they can use to carry out a gate outside the Clifford group. Stabilizer Rényi entropies measure how far a state is from stabilizer states. They vanish on pure stabilizer states and add under tensor products.",
+      "pictures": [],
+      "more": {
+        "text": "Leone, Oliviero and Hamma on stabilizer Rényi entropy",
+        "url": "https://arxiv.org/abs/2106.12587"
+      }
+    },
+    "raw": {
+      "title": "Raw input",
+      "text": "One noisy single-qudit cubic state, before any purification. The comparison counts these and treats Clifford operations, measurements and storage as ideal and free.",
+      "pictures": [
+        {
+          "image": "terms/two-routes.svg",
+          "alt": "Two routes to the same six-qudit state: together, fourteen inputs into one code block; term by term, each primitive purified and then synthesized",
+          "caption": "The two architectures that the comparison theorem sets against each other."
+        }
+      ],
+      "more": {
+        "text": "Campbell and Howard on distillation and synthesis",
+        "url": "https://arxiv.org/abs/1606.01904"
+      }
+    }
+  }
+}
