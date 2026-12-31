@@ -7,12 +7,12 @@ seeds and domains in their source; samples are not used as exhaustive bounds.
 
 ## Toolchain and routine checks
 
-The committed `flake.lock` pins Nixpkgs, Python and TeX. The `manuscript-compute`
+The committed `toolchain/flake.lock` pins Nixpkgs, Python and TeX. The `manuscript-compute`
 shell additionally supplies NumPy, SymPy, Rust and Cargo. Cargo lockfiles pin
 Rust dependencies. Enter it for the optional commands below:
 
 ```sh
-nix develop .#manuscript-compute
+nix develop path:./toolchain#manuscript-compute
 ```
 
 The ordinary `make check` uses only Python's standard library, takes several

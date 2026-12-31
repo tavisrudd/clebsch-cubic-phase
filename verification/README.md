@@ -3,8 +3,8 @@
 Run from the artifact root:
 
 ```sh
-nix develop .#manuscript --command make check
-nix develop .#manuscript-pdf --command make pdf-check
+nix develop path:./toolchain#manuscript --command make check
+nix develop path:./toolchain#manuscript-pdf --command make pdf-check
 ```
 
 Every theorem-like statement has formal coverage `absent`: no Lean declaration

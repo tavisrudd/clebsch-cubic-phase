@@ -83,8 +83,8 @@ sample is not an exhaustive spectrum. These distinctions are retained in
 From this directory, use the pinned Nix environment:
 
 ```sh
-nix develop .#manuscript --command make check
-nix develop .#manuscript-pdf --command make pdf-check
+nix develop path:./toolchain#manuscript --command make check
+nix develop path:./toolchain#manuscript-pdf --command make pdf-check
 ```
 
 The first command verifies statement identities, local input hashes, references,
@@ -93,7 +93,7 @@ The second rebuilds from a fresh source copy and rejects a stale tracked PDF
 or TeX layout/reference warnings. To regenerate the manuscript after an edit:
 
 ```sh
-nix develop .#manuscript --command make pdf
+nix develop path:./toolchain#manuscript --command make pdf
 ```
 
 Full symbolic and exhaustive replays have separate commands and cost estimates
@@ -112,7 +112,7 @@ private checkout or account-specific file path.
 - `supplement/classification/` contains conic-trade/subspace searches and the
   chordal restriction calculation.
 - `supplement/factory/` contains exact preparation enumerators and interval data.
-- `flake.nix` and `flake.lock` pin the build and replay toolchains.
+- `toolchain/flake.nix` and `toolchain/flake.lock` pin the build and replay toolchains.
 - `.zenodo.json` and `CITATION.cff` contain citation metadata.
 
 ## Scope and questions
