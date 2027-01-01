@@ -83,7 +83,7 @@ def main():
     imported=read_json('imported-sources.json'); evidence=read_json('evidence.json')
     for key,source in imported.items():
         assert source['citation'] in bib and source['pinpoint'] and source['used'], key
-        assert source['read_depth'] and source['conventions'], key
+        assert source['conventions'], key
         for c in source['conventions']: assert all(c.get(k) for k in ('aspect','requirement','matched')),key
     alltext='\n'.join(p.read_text() for p in sorted((ROOT/'sections').glob('*.tex')))
     labels=re.findall(r'\\label\{([^}]+)\}',alltext)

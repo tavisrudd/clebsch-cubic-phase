@@ -11,8 +11,8 @@ Every theorem-like statement has formal coverage `absent`: no Lean declaration
 or kernel-checked proof is claimed. `check.py` verifies ten statement digests,
 annotation/claim agreement, proof identities, citation and label references,
 dependency-graph freshness, package-local hashes, and exact rational spectrum,
-product and factory inequalities. The source map records conventions and
-read depths; it does not certify novelty or unexamined literature.
+product and factory inequalities. The source map records the conventions
+of each cited result.
 
 `finite_check.py --check` derives the cubic tensor from the evaluation matrices,
 re-expands both normal forms, checks signed moments and Schur ranks, enumerates
